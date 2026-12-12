@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Agendamentos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container">
+    <h3>Agendamentos</h3>
+    <form method="get" class="row g-2 mb-3" sec:authorize="hasAnyRole('ADMIN', 'SECRETARIA')">
+        <div class="col-md-4">
+            <select name="status" class="form-select">
+                <option value="">Todos os Status</option>
+                <option th:each="st : ${statusLista}" th:value="${st}" th:text="${st}" th:selected="${st == statusSelecionado}"></option>
+            </select>
+        </div>
+        <div class="col-auto"><button class="btn btn-primary">Filtrar</button></div>
+    </form>
+    <table class="table table-bordered bg-white">
+        <thead><tr><th>Paciente</th><th>Médico</th><th>Data / Hora</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="a : ${agendamentos}">
+            <td th:text="${a.paciente.nome}"></td>
+            <td th:text="${a.horarioAgenda.medico.nome}"></td>
+            <td th:text="${#temporals.format(a.horarioAgenda.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td>
+                <span class="badge"
+                      th:classappend="${a.status.name() == 'AGENDADO' ? 'bg-warning text-dark' : (a.status.name() == 'CONFIRMADO' ? 'bg-info text-dark' : (a.status.name() == 'REALIZADO' ? 'bg-success' : 'bg-secondary'))}"
+                      th:text="${a.status}"></span>
+            </td>
+            <td>
+                <a sec:authorize="hasAnyRole('ADMIN', 'SECRETARIA')" th:if="${a.status.name() == 'AGENDADO'}"
+                   th:href="@{/agendamentos/confirmar/{id}(id=${a.id})}" class="btn btn-sm btn-success">Confirmar Presença</a>
+                <a sec:authorize="hasRole('MEDICO')" th:if="${a.status.name() == 'CONFIRMADO'}"
+                   th:href="@{/consultas/nova/{id}(id=${a.id})}" class="btn btn-sm btn-primary">Registrar Consulta</a>
+                <a th:if="${a.status.name() == 'AGENDADO' or a.status.name() == 'CONFIRMADO'}"
+                   th:href="@{/agendamentos/cancelar/{id}(id=${a.id})}" class="btn btn-sm btn-danger">Cancelar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

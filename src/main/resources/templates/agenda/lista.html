@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agenda Médica')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Agenda de Horários</h3>
+        <a th:href="@{/agenda/novo}" class="btn btn-success">Cadastrar Horário</a>
+    </div>
+    <table class="table table-bordered bg-white">
+        <thead><tr><th>Médico</th><th>Especialidade</th><th>Data / Hora</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="h : ${horarios}">
+            <td th:text="${h.medico.nome}"></td>
+            <td th:text="${h.medico.especialidade}"></td>
+            <td th:text="${#temporals.format(h.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td>
+                <span th:if="${h.disponivel}" class="badge bg-success">Disponível</span>
+                <span th:unless="${h.disponivel}" class="badge bg-danger">Reservado</span>
+            </td>
+            <td>
+                <a th:if="${h.disponivel}" th:href="@{/agenda/excluir/{id}(id=${h.id})}" class="btn btn-sm btn-danger">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

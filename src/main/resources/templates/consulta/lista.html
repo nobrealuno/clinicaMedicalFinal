@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Consultas Realizadas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container">
+    <h3>Consultas Registradas</h3>
+    <table class="table table-bordered bg-white">
+        <thead><tr><th>Data Atendimento</th><th>Paciente</th><th>Médico</th><th>Anamnese</th><th>Prescrição</th><th>Valor Cobrado</th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${consultas}">
+            <td th:text="${#temporals.format(c.dataAtendimento, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${c.agendamento.paciente.nome}"></td>
+            <td th:text="${c.agendamento.horarioAgenda.medico.nome}"></td>
+            <td th:text="${c.anamnese}"></td>
+            <td th:text="${c.prescricao}"></td>
+            <td th:text="${'R$ ' + c.valorCobrado}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

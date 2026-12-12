@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Novo Horário')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container" style="max-width: 500px;">
+    <div class="card border-0 shadow-sm p-4">
+        <h3 class="mb-3">Cadastrar Horário Disponível</h3>
+        <form th:action="@{/agenda/salvar}" th:object="${horarioAgenda}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Médico</label>
+                <select th:field="*{medico}" class="form-select">
+                    <option value="">Selecione...</option>
+                    <option th:each="m : ${medicos}" th:value="${m.id}" th:text="${m.nome + ' (' + m.especialidade + ')'}"></option>
+                </select>
+                <small class="text-danger" th:errors="*{medico}"></small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Data e Hora</label>
+                <input type="datetime-local" th:field="*{dataHora}" class="form-control">
+                <small class="text-danger" th:errors="*{dataHora}"></small>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a th:href="@{/agenda}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

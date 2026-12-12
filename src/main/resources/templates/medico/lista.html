@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Médicos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Médicos Cadastrados</h3>
+        <a sec:authorize="hasAnyRole('ADMIN', 'SECRETARIA')" th:href="@{/medicos/novo}" class="btn btn-success">Novo Médico</a>
+    </div>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6"><input type="text" name="busca" th:value="${busca}" class="form-control" placeholder="Filtrar por nome ou especialidade"></div>
+        <div class="col-auto"><button class="btn btn-primary">Pesquisar</button></div>
+    </form>
+    <table class="table table-bordered table-striped bg-white">
+        <thead><tr><th>Nome</th><th>CRM</th><th>Especialidade</th><th>Valor Atual</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${medicos}">
+            <td th:text="${m.nome}"></td>
+            <td th:text="${m.crm}"></td>
+            <td th:text="${m.especialidade}"></td>
+            <td th:text="${'R$ ' + m.valorConsulta}"></td>
+            <td>
+                <a sec:authorize="hasAnyRole('ADMIN', 'SECRETARIA')" th:href="@{/medicos/editar/{id}(id=${m.id})}" class="btn btn-sm btn-warning">Editar / Valor</a>
+                <a th:href="@{/medicos/{id}/historico-valores(id=${m.id})}" class="btn btn-sm btn-info">Histórico de Valores</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

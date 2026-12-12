@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrar Consulta')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container" style="max-width: 650px;">
+    <div class="card border-0 shadow-sm p-4">
+        <h3 class="mb-3">Registrar Consulta Médica</h3>
+        <div class="alert alert-info">
+            <strong>Paciente:</strong> <span th:text="${agendamento.paciente.nome}"></span> |
+            <strong>Valor Vigente:</strong> R$ <span th:text="${agendamento.horarioAgenda.medico.valorConsulta}"></span>
+        </div>
+        <form th:action="@{/consultas/salvar}" th:object="${consulta}" method="post">
+            <input type="hidden" name="agendamentoId" th:value="${agendamento.id}">
+            <div class="mb-3">
+                <label class="form-label">Anamnese / Diagnóstico</label>
+                <textarea th:field="*{anamnese}" rows="4" class="form-control"></textarea>
+                <small class="text-danger" th:errors="*{anamnese}"></small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Prescrição Médica</label>
+                <textarea th:field="*{prescricao}" rows="3" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Finalizar Consulta</button>
+            <a th:href="@{/agendamentos}" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

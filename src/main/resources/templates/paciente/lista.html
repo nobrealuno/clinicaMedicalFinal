@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pacientes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Pacientes</h3>
+        <a th:href="@{/pacientes/novo}" class="btn btn-success">Novo Paciente</a>
+    </div>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6"><input type="text" name="busca" th:value="${busca}" class="form-control" placeholder="Filtrar por nome ou CPF"></div>
+        <div class="col-auto"><button class="btn btn-primary">Pesquisar</button></div>
+    </form>
+    <table class="table table-bordered bg-white">
+        <thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${pacientes}">
+            <td th:text="${p.nome}"></td>
+            <td th:text="${p.cpf}"></td>
+            <td th:text="${p.telefone}"></td>
+            <td th:text="${p.usuario.login}"></td>
+            <td><a th:href="@{/pacientes/editar/{id}(id=${p.id})}" class="btn btn-sm btn-warning">Editar</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

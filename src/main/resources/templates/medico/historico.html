@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Histórico de Valores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container">
+    <h3 th:text="${'Histórico de Valores - ' + medico.nome}"></h3>
+    <table class="table table-bordered bg-white mt-3">
+        <thead><tr><th>Valor</th><th>Início Vigência</th><th>Fim Vigência</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr th:each="h : ${historico}">
+            <td th:text="${'R$ ' + h.valor}"></td>
+            <td th:text="${#temporals.format(h.dataInicioVigencia, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${h.dataFimVigencia != null ? #temporals.format(h.dataFimVigencia, 'dd/MM/yyyy HH:mm') : '-'}"></td>
+            <td>
+                <span th:if="${h.dataFimVigencia == null}" class="badge bg-success">Vigente</span>
+                <span th:if="${h.dataFimVigencia != null}" class="badge bg-secondary">Encerrado</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/medicos}" class="btn btn-secondary">Voltar</a>
+</div>
+</body>
+</html>

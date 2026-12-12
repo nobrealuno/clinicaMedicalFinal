@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Horários Disponíveis')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<div class="container">
+    <h3 class="mb-3">Horários Disponíveis para Agendamento</h3>
+
+    <form method="get" th:action="@{/agenda/disponiveis}" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select name="medicoId" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Todos os Médicos --</option>
+                <option th:each="m : ${medicos}"
+                        th:value="${m.id}"
+                        th:selected="${medicoId != null and medicoId == m.id}"
+                        th:text="${m.nome + ' (' + m.especialidade + ')'}">
+                </option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="especialidade" th:value="${especialidade}" class="form-control"
+                   placeholder="Filtrar por especialidade...">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a th:href="@{/agenda/disponiveis}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped bg-white align-middle">
+        <thead>
+        <tr>
+            <th>Médico</th>
+            <th>Especialidade</th>
+            <th>Data e Hora</th>
+            <th>Valor da Consulta</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${horarios}">
+            <td th:text="${h.medico.nome}"></td>
+            <td th:text="${h.medico.especialidade}"></td>
+            <td th:text="${#temporals.format(h.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${'R$ ' + h.medico.valorConsulta}"></td>
+            <td>
+                <form th:action="@{/agendamentos/reservar}" method="post" class="d-inline">
+                    <input type="hidden" name="horarioId" th:value="${h.id}" />
+                    <button type="submit" class="btn btn-sm btn-success"
+                            onclick="return confirm('Confirmar agendamento para este horário?');">
+                        Agendar Consulta
+                    </button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(horarios)}">
+            <td colspan="5" class="text-center text-muted py-4">
+                Nenhum horário disponível encontrado para o filtro selecionado.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

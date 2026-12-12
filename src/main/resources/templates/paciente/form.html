@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastro de Paciente')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+<div class="container" style="max-width: 600px;">
+    <div class="card border-0 shadow-sm p-4">
+        <h3 class="mb-3">Dados do Paciente</h3>
+        <form th:action="@{/pacientes/salvar}" th:object="${paciente}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="mb-3">
+                <label class="form-label">Nome</label>
+                <input type="text" th:field="*{nome}" class="form-control">
+                <small class="text-danger" th:errors="*{nome}"></small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">CPF</label>
+                <input type="text" th:field="*{cpf}" class="form-control">
+                <small class="text-danger" th:errors="*{cpf}"></small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Telefone</label>
+                <input type="text" th:field="*{telefone}" class="form-control">
+                <small class="text-danger" th:errors="*{telefone}"></small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Data de Nascimento</label>
+                <input type="date" th:field="*{dataNascimento}" class="form-control">
+            </div>
+            <div th:if="${paciente.id == null}">
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" th:field="*{usuario.login}" class="form-control">
+                    <small class="text-danger" th:errors="*{usuario.login}"></small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <input type="password" th:field="*{usuario.senha}" class="form-control">
+                    <small class="text-danger" th:errors="*{usuario.senha}"></small>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
